@@ -1,0 +1,456 @@
+/* Git Graph for GitHub - Styles */
+
+/* ===== Panel ===== */
+.gg-panel {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  color: var(--fgColor-default, var(--color-fg-default, #1f2328));
+  background: var(--bgColor-default, var(--color-canvas-default, #ffffff));
+  border-bottom: 1px solid var(--borderColor-default, var(--color-border-default, #d1d9e0));
+}
+
+/* ===== Toolbar ===== */
+.gg-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted, #d1d9e0));
+  background: var(--bgColor-muted, var(--color-canvas-subtle, #f6f8fa));
+}
+
+.gg-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gg-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gg-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.gg-commit-count {
+  font-size: 12px;
+  color: var(--fgColor-muted, var(--color-fg-muted, #656d76));
+}
+
+.gg-search-input {
+  padding: 4px 10px;
+  border: 1px solid var(--borderColor-default, var(--color-border-default, #d1d9e0));
+  border-radius: 6px;
+  font-size: 12px;
+  background: var(--bgColor-default, var(--color-canvas-default, #fff));
+  color: var(--fgColor-default, var(--color-fg-default, #1f2328));
+  width: 220px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.gg-search-input:focus {
+  border-color: var(--focus-outlineColor, var(--color-accent-fg, #0969da));
+  box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.15);
+}
+
+.gg-refresh-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  border: 1px solid var(--borderColor-default, var(--color-border-default, #d1d9e0));
+  border-radius: 6px;
+  background: var(--bgColor-default, var(--color-canvas-default, #fff));
+  color: var(--fgColor-muted, var(--color-fg-muted, #656d76));
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.gg-refresh-btn:hover {
+  background: var(--bgColor-muted, var(--color-canvas-subtle, #f6f8fa));
+  color: var(--fgColor-default, var(--color-fg-default, #1f2328));
+}
+
+/* ===== Header Row ===== */
+.gg-header-row {
+  display: flex;
+  align-items: center;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fgColor-muted, var(--color-fg-muted, #656d76));
+  border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted, #d1d9e0));
+  background: var(--bgColor-muted, var(--color-canvas-subtle, #f6f8fa));
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.gg-header-graph {
+  width: 120px;
+  min-width: 120px;
+  flex-shrink: 0;
+}
+
+.gg-header-message {
+  flex: 1;
+  min-width: 0;
+}
+
+.gg-header-sha {
+  width: 72px;
+  min-width: 72px;
+  text-align: center;
+}
+
+.gg-header-author {
+  width: 150px;
+  min-width: 150px;
+}
+
+.gg-header-date {
+  width: 90px;
+  min-width: 90px;
+  text-align: right;
+}
+
+/* ===== Scroll Wrapper ===== */
+.gg-scroll-wrapper {
+  max-height: 70vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ===== Table Row ===== */
+.gg-table {
+  width: 100%;
+}
+
+.gg-row {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  height: 32px;
+  border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted, #d1d9e00d));
+  transition: background 0.1s;
+}
+
+.gg-row:hover {
+  background: var(--bgColor-muted, var(--color-canvas-subtle, #f6f8fa));
+}
+
+/* ===== Graph Cell ===== */
+.gg-graph-cell {
+  flex-shrink: 0;
+  overflow: hidden;
+  height: 32px;
+  min-width: 40px;
+}
+
+/* ===== Info Cell ===== */
+.gg-info-cell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  padding-right: 8px;
+}
+
+.gg-message {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--fgColor-default, var(--color-fg-default, #1f2328));
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.gg-message:hover {
+  color: var(--fgColor-accent, var(--color-accent-fg, #0969da));
+  text-decoration: underline;
+}
+
+/* ===== Refs (branch & tag badges) ===== */
+.gg-refs {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.gg-ref {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.6;
+}
+
+.gg-branch-ref {
+  background: var(--bgColor-accent-muted, rgba(9, 105, 218, 0.1));
+  color: var(--fgColor-accent, var(--color-accent-fg, #0969da));
+  border: 1px solid var(--borderColor-accent-muted, rgba(9, 105, 218, 0.25));
+}
+
+.gg-tag-ref {
+  background: var(--bgColor-success-muted, rgba(26, 127, 55, 0.1));
+  color: var(--fgColor-success, var(--color-success-fg, #1a7f37));
+  border: 1px solid var(--borderColor-success-muted, rgba(26, 127, 55, 0.25));
+}
+
+/* ===== SHA Cell ===== */
+.gg-sha-cell {
+  width: 72px;
+  min-width: 72px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.gg-sha-link {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--fgColor-accent, var(--color-accent-fg, #0969da));
+  text-decoration: none;
+}
+
+.gg-sha-link:hover {
+  text-decoration: underline;
+}
+
+/* ===== Author Cell ===== */
+.gg-author-cell {
+  width: 150px;
+  min-width: 150px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.gg-avatar {
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.gg-author-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: var(--fgColor-muted, var(--color-fg-muted, #656d76));
+}
+
+/* ===== Date Cell ===== */
+.gg-date-cell {
+  width: 90px;
+  min-width: 90px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--fgColor-muted, var(--color-fg-muted, #656d76));
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ===== Loading ===== */
+.gg-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 16px;
+}
+
+.gg-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--borderColor-muted, var(--color-border-muted, #d1d9e0));
+  border-top-color: var(--fgColor-accent, var(--color-accent-fg, #0969da));
+  border-radius: 50%;
+  animation: gg-spin 0.8s linear infinite;
+}
+
+@keyframes gg-spin {
+  to { transform: rotate(360deg); }
+}
+
+.gg-loading-text {
+  font-size: 13px;
+  color: var(--fgColor-muted, var(--color-fg-muted, #656d76));
+}
+
+/* ===== Empty State ===== */
+.gg-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--fgColor-muted, var(--color-fg-muted, #656d76));
+  font-size: 14px;
+}
+
+/* ===== Error State ===== */
+.gg-error {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--fgColor-danger, var(--color-danger-fg, #d1242f));
+}
+
+.gg-error svg {
+  margin-bottom: 12px;
+}
+
+.gg-error-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.gg-error-message {
+  font-size: 13px;
+  margin-bottom: 12px;
+  color: var(--fgColor-muted, var(--color-fg-muted, #656d76));
+}
+
+.gg-error-hint {
+  font-size: 12px;
+  color: var(--fgColor-muted, var(--color-fg-muted, #656d76));
+}
+
+.gg-error-hint a {
+  color: var(--fgColor-accent, var(--color-accent-fg, #0969da));
+}
+
+/* ===== Tab Link (fallback) ===== */
+.gg-tab-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: var(--fgColor-muted, var(--color-fg-muted, #656d76));
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.gg-tab-link:hover,
+.gg-tab-link.selected {
+  color: var(--fgColor-default, var(--color-fg-default, #1f2328));
+  border-bottom-color: var(--underlineNav-borderColor-active, var(--color-primer-border-active, #fd8c73));
+}
+
+/* ===== Legend ===== */
+.gg-legend {
+  border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted, #d1d9e0));
+  background: var(--bgColor-default, var(--color-canvas-default, #fff));
+}
+
+.gg-legend-toggle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 8px 16px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fgColor-muted, var(--color-fg-muted, #656d76));
+  transition: color 0.15s, background 0.15s;
+}
+
+.gg-legend-toggle:hover {
+  color: var(--fgColor-default, var(--color-fg-default, #1f2328));
+  background: var(--bgColor-muted, var(--color-canvas-subtle, #f6f8fa));
+}
+
+.gg-legend-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 8px 16px 12px;
+}
+
+.gg-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gg-legend-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+.gg-legend-label {
+  font-size: 12px;
+  color: var(--fgColor-default, var(--color-fg-default, #1f2328));
+  white-space: nowrap;
+}
+
+.gg-legend-empty {
+  font-size: 12px;
+  color: var(--fgColor-muted, var(--color-fg-muted, #656d76));
+  padding: 4px 0;
+}
+
+.gg-legend-label-unnamed {
+  font-style: italic;
+  color: var(--fgColor-muted, var(--color-fg-muted, #656d76));
+}
+
+.gg-legend-resolving {
+  display: block;
+  padding: 4px 16px 8px;
+  font-size: 11px;
+  color: var(--fgColor-muted, var(--color-fg-muted, #656d76));
+  font-style: italic;
+}
+
+/* ===== Load More ===== */
+.gg-load-more-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  border-top: 1px solid var(--borderColor-muted, var(--color-border-muted, #d1d9e0));
+}
+
+.gg-load-more-btn {
+  padding: 8px 24px;
+  border: 1px solid var(--borderColor-default, var(--color-border-default, #d1d9e0));
+  border-radius: 6px;
+  background: var(--bgColor-default, var(--color-canvas-default, #fff));
+  color: var(--fgColor-accent, var(--color-accent-fg, #0969da));
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.gg-load-more-btn:hover {
+  background: var(--bgColor-muted, var(--color-canvas-subtle, #f6f8fa));
+  border-color: var(--fgColor-accent, var(--color-accent-fg, #0969da));
+}
+
+/* ===== Dark Theme Support ===== */
+[data-color-mode="dark"] .gg-row:hover,
+[data-dark-theme] .gg-row:hover {
+  background: var(--bgColor-muted, rgba(110, 118, 129, 0.1));
+}

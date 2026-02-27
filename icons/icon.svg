@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect width="128" height="128" rx="16" fill="#24292f"/>
+  <!-- Graph lines -->
+  <line x1="40" y1="20" x2="40" y2="108" stroke="#3fb950" stroke-width="4" stroke-linecap="round"/>
+  <line x1="70" y1="35" x2="70" y2="90" stroke="#58a6ff" stroke-width="4" stroke-linecap="round"/>
+  <line x1="100" y1="50" x2="100" y2="75" stroke="#f78166" stroke-width="4" stroke-linecap="round"/>
+  <!-- Branch/merge curves -->
+  <path d="M40 45 C50 45, 60 35, 70 35" fill="none" stroke="#58a6ff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M70 55 C80 55, 90 50, 100 50" fill="none" stroke="#f78166" stroke-width="4" stroke-linecap="round"/>
+  <path d="M100 75 C90 75, 80 85, 70 90" fill="none" stroke="#58a6ff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M70 90 C60 95, 50 100, 40 100" fill="none" stroke="#3fb950" stroke-width="4" stroke-linecap="round"/>
+  <!-- Commit nodes -->
+  <circle cx="40" cy="28" r="7" fill="#3fb950" stroke="#fff" stroke-width="2"/>
+  <circle cx="40" cy="45" r="7" fill="#3fb950" stroke="#fff" stroke-width="2"/>
+  <circle cx="70" cy="35" r="7" fill="#58a6ff" stroke="#fff" stroke-width="2"/>
+  <circle cx="70" cy="55" r="7" fill="#58a6ff" stroke="#fff" stroke-width="2"/>
+  <circle cx="100" cy="50" r="7" fill="#f78166" stroke="#fff" stroke-width="2"/>
+  <circle cx="100" cy="75" r="7" fill="#f78166" stroke="#fff" stroke-width="2"/>
+  <circle cx="70" cy="90" r="7" fill="#58a6ff" stroke="#fff" stroke-width="2"/>
+  <circle cx="40" cy="100" r="9" fill="#3fb950" stroke="#fff" stroke-width="2.5"/>
+</svg>
